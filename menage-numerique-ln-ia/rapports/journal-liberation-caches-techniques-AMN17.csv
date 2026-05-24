@@ -1,0 +1,5 @@
+﻿"date","mode","path","destination","action","taille_octets","taille_gio","statut","message"
+"2026-05-24 08:12:00","execution","C:\Users\Utilisateur\AppData\Local\Docker","E:\ARCHIVE-LN-IA-2026\10-caches-techniques-AMN17\Users_Utilisateur_AppData_Local_Docker","archive_vers_E","3246012644","3,023","deplace_vers_E","dossier technique archive sur E:"
+"2026-05-24 08:12:00","execution","C:\Users\Utilisateur\AppData\Roaming\Docker","E:\ARCHIVE-LN-IA-2026\10-caches-techniques-AMN17\Users_Utilisateur_AppData_Roaming_Docker","archive_vers_E","10739547","0,01","deplace_vers_E","dossier technique archive sur E:"
+"2026-05-24 08:12:01","execution","C:\Users\Utilisateur\AppData\Roaming\Docker Desktop","E:\ARCHIVE-LN-IA-2026\10-caches-techniques-AMN17\Users_Utilisateur_AppData_Roaming_Docker Desktop","archive_vers_E","17565239","0,016","deplace_vers_E","dossier technique archive sur E:"
+"2026-05-24 08:12:32","execution","C:\Users\Utilisateur\AppData\Local\wsl","E:\ARCHIVE-LN-IA-2026\10-caches-techniques-AMN17\Users_Utilisateur_AppData_Local_wsl","archive_vers_E","2559611223","2,384","deplace_vers_E","dossier technique archive sur E:"

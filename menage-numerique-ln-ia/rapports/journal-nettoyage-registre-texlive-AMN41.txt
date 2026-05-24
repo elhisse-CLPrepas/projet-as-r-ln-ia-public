@@ -1,0 +1,4 @@
+AMN-41 nettoyage registre TeX Live
+PATH systeme nettoye
+Suppression entree uninstall Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Uninstall\TeXLive2025
+Nettoyage registre termine

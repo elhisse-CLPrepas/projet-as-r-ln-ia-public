@@ -1,0 +1,7 @@
+﻿"Priorite","Levier","GainGio","Risque","Methode"
+"1","Deplacer C:\DEV hors workspace actif","7,82","moyen","copie D puis verification puis suppression selective; conserver Projet-as-R-ln-ia ou le traiter separement"
+"2","Desactiver veille prolongee","3,15","faible-moyen","powercfg /hibernate off; reversible avec on"
+"3","OneDrive liberer espace","3,85","moyen","option officielle OneDrive uniquement"
+"4","SWSetup + xampp + petits dossiers racine","1,6","faible-moyen","copie D, verification, suppression si valide"
+"5","Caches applicatifs AppData","3","moyen","caches ciblés, pas comptes/donnees"
+"6","Desinstallations officielles Program Files","10","variable","identifier gros logiciels inutiles, désinstaller officiellement"

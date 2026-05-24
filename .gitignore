@@ -1,0 +1,10 @@
+# Installateurs locaux telecharges
+05-outputs/installers/
+
+# Dossiers auxiliaires generes par Quarto
+06-reports/*_files/
+
+# Journaux techniques volumineux regenerables
+menage-numerique-ln-ia/rapports/*.log
+menage-numerique-ln-ia/rapports/journal-droits-texlive-*.txt
+menage-numerique-ln-ia/rapports/journal-reprise-admin-texlive-*.txt
