@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projet-As-R LN-IA - Synthese publique</title>
+  <meta name="description" content="Synthese publique du Projet-As-R LN-IA : preparation, nettoyage numerique, installation R/RStudio/Quarto, validations et points a revoir.">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5d6d7e;
+      --line: #d7dee8;
+      --soft: #f4f7fb;
+      --paper: #ffffff;
+      --blue: #2357a4;
+      --green: #1e7b5c;
+      --red: #a23b3b;
+      --gold: #8a6914;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: #eef2f7;
+      line-height: 1.55;
+    }
+
+    header {
+      background: #10233f;
+      color: #ffffff;
+      padding: 56px 20px 42px;
+    }
+
+    main,
+    .header-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #b7c8e5;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 900px;
+      font-size: clamp(2rem, 5vw, 4.4rem);
+      line-height: 1.02;
+      font-weight: 800;
+    }
+
+    .lead {
+      max-width: 850px;
+      margin: 22px 0 0;
+      color: #dde8f8;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+    }
+
+    main {
+      padding: 26px 0 64px;
+    }
+
+    section {
+      margin-top: 20px;
+      padding: 28px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    a {
+      color: var(--blue);
+      font-weight: 650;
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.18em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .metric {
+      min-height: 124px;
+      padding: 18px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      color: var(--blue);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 16px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfe;
+    }
+
+    .step time {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .step p {
+      margin: 4px 0 0;
+    }
+
+    .status-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .status {
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fbfcfe;
+    }
+
+    .status.ok {
+      border-top: 4px solid var(--green);
+    }
+
+    .status.watch {
+      border-top: 4px solid var(--gold);
+    }
+
+    .status.risk {
+      border-top: 4px solid var(--red);
+    }
+
+    .status strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: #ffffff;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--soft);
+      font-size: 0.92rem;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    code {
+      padding: 0.12rem 0.34rem;
+      background: #eef2f7;
+      border-radius: 4px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92em;
+    }
+
+    .note {
+      padding: 16px;
+      border-left: 4px solid var(--blue);
+      background: #f4f7fb;
+      border-radius: 6px;
+      color: #243447;
+    }
+
+    footer {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 0 0 48px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid,
+      .status-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding-top: 38px;
+      }
+
+      main,
+      .header-inner,
+      footer {
+        width: min(100% - 28px, 1120px);
+      }
+
+      section {
+        padding: 20px;
+      }
+
+      .grid,
+      .status-list,
+      .step {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <p class="eyebrow">Synthese publique controlee</p>
+      <h1>Projet-As-R LN-IA</h1>
+      <p class="lead">
+        Atelier scientifique pour apprendre R, RStudio et Quarto dans une logique de laboratoire numerique :
+        preparation, nettoyage, installation, validation et production reproductible.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="resume">
+      <h2 id="resume">Resume executif</h2>
+      <p>
+        Le Projet-As-R LN-IA transforme une intention de formation en environnement de travail verifie.
+        Le projet a d abord securise l ordinateur et l organisation des dossiers, puis installe et valide
+        les outils de base : R, RStudio et Quarto.
+      </p>
+      <p>
+        Cette page presente uniquement une synthese publique. Les journaux techniques de nettoyage,
+        les chemins personnels et les details de fichiers locaux ne sont pas repris ici.
+      </p>
+
+      <div class="grid" aria-label="Indicateurs principaux">
+        <div class="metric">
+          <strong>2026-05-24</strong>
+          <span>Date de validation de l etape 1</span>
+        </div>
+        <div class="metric">
+          <strong>R 4.6.0</strong>
+          <span>Moteur de calcul statistique installe et teste</span>
+        </div>
+        <div class="metric">
+          <strong>Quarto 1.9.37</strong>
+          <span>Rendu HTML minimal valide</span>
+        </div>
+        <div class="metric">
+          <strong>133 Go</strong>
+          <span>Espace libre C: observe apres installation, valeur arrondie</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="faits">
+      <h2 id="faits">Faits controles</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Element</th>
+              <th>Etat constate</th>
+              <th>Preuve locale dans le depot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Finalite du projet</td>
+              <td>Construire un environnement simple, propre et reproductible pour transformer des donnees en resultats scientifiques.</td>
+              <td><code>README.md</code></td>
+            </tr>
+            <tr>
+              <td>Etape zero</td>
+              <td>Preparation, nettoyage numerique et architecture de travail valides avant installation.</td>
+              <td><code>01-docs/00-etape-zero-preparation-nettoyage.md</code></td>
+            </tr>
+            <tr>
+              <td>Installation R</td>
+              <td>R 4.6.0 installe et verifie par <code>Rscript</code>.</td>
+              <td><code>01-docs/01-etape-un-installation-validation.md</code></td>
+            </tr>
+            <tr>
+              <td>Installation RStudio</td>
+              <td>RStudio Desktop 2026.04.0+526 installe.</td>
+              <td><code>01-docs/01-etape-un-installation-validation.md</code></td>
+            </tr>
+            <tr>
+              <td>Installation Quarto</td>
+              <td>Quarto 1.9.37 installe en mode utilisateur et rendu HTML valide.</td>
+              <td><code>06-reports/01-premier-rapport.html</code></td>
+            </tr>
+            <tr>
+              <td>Validation R</td>
+              <td>Script minimal execute : calcul d une moyenne, export CSV, generation d une figure PNG.</td>
+              <td><code>03-scripts/01-test-r-base.R</code></td>
+            </tr>
+            <tr>
+              <td>Versionnement</td>
+              <td>Commit Git pousse vers GitHub sur la branche <code>main</code>.</td>
+              <td><code>42b3d00</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="chronologie">
+      <h2 id="chronologie">Chronologie de travail</h2>
+      <div class="timeline">
+        <article class="step">
+          <time datetime="2026-05-23">23 mai 2026</time>
+          <div>
+            <strong>Demarrage du Projet-As-R</strong>
+            <p>Clarification de la finalite : R analyse, Python automatise, Quarto publie, Git memorise, LN-IA structure.</p>
+          </div>
+        </article>
+        <article class="step">
+          <time datetime="2026-05-24">24 mai 2026</time>
+          <div>
+            <strong>Grand menage numerique</strong>
+            <p>Nettoyage controle, verification et conservation des traces utiles avant installation des outils.</p>
+          </div>
+        </article>
+        <article class="step">
+          <time datetime="2026-05-24">24 mai 2026</time>
+          <div>
+            <strong>Installation et validation</strong>
+            <p>R, RStudio, Quarto, <code>knitr</code> et <code>rmarkdown</code> installes. Premier script R et premier rapport HTML generes.</p>
+          </div>
+        </article>
+        <article class="step">
+          <time datetime="2026-05-24">24 mai 2026</time>
+          <div>
+            <strong>Versionnement GitHub</strong>
+            <p>Les documents, scripts et livrables de validation sont ajoutes a Git puis pousses vers GitHub.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="livrables">
+      <h2 id="livrables">Livrables publies dans le depot</h2>
+      <div class="status-list">
+        <div class="status ok">
+          <strong>Documentation projet</strong>
+          <p>README, journal d apprentissage, fiche etape zero, fiche etape un.</p>
+        </div>
+        <div class="status ok">
+          <strong>Scripts R minimaux</strong>
+          <p>Installation des packages essentiels et test R base reproductible.</p>
+        </div>
+        <div class="status ok">
+          <strong>Premier rapport</strong>
+          <p>Rapport Quarto minimal et sortie HTML deja generee.</p>
+        </div>
+        <div class="status watch">
+          <strong>Module AMN</strong>
+          <p>Nombreuses traces de nettoyage utiles pour l historique, mais a filtrer avant diffusion large.</p>
+        </div>
+        <div class="status watch">
+          <strong>Donnees scientifiques</strong>
+          <p>Aucun vrai jeu de donnees scientifique n est encore choisi pour l atelier R.</p>
+        </div>
+        <div class="status risk">
+          <strong>Publication publique complete</strong>
+          <p>Le depot contient des CSV et rapports techniques locaux. Une revue de confidentialite reste recommandee.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="revoir">
+      <h2 id="revoir">Choses a revoir avant extension publique</h2>
+      <ul>
+        <li>Verifier si le depot complet doit etre public ou si seule cette page GitHub Pages doit etre exposee.</li>
+        <li>Filtrer ou deplacer les journaux CSV de nettoyage qui contiennent des informations sur l organisation locale des fichiers.</li>
+        <li>Corriger les caracteres d arborescence mal encodes dans certains documents Markdown.</li>
+        <li>Decider si les rapports HTML generes doivent etre versionnes ou regeneres par Quarto a la demande.</li>
+        <li>Ajouter un fichier de licence et une note de responsabilite pour les scripts de nettoyage.</li>
+        <li>Verifier dans RStudio que R 4.6.0 est detecte visuellement dans la console.</li>
+        <li>Stabiliser le chemin utilisateur des packages R avec <code>R_LIBS_USER</code> si necessaire.</li>
+        <li>Choisir le premier jeu de donnees scientifique reel pour l etape 2.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="suite">
+      <h2 id="suite">Prochaine etape proposee</h2>
+      <p>
+        L etape 2 doit etre une prise en main courte et concrete de R : vecteurs, tableaux de donnees,
+        calculs simples, graphique, interpretation scientifique et journalisation.
+      </p>
+      <div class="note">
+        Objectif : produire une premiere analyse pedagogique ou scientifique avec donnees propres,
+        script lisible, figure exportee et commentaire interpretable.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Projet-As-R LN-IA. Page generee pour GitHub Pages le 2026-05-24 a partir des documents et validations du depot.
+    </p>
+  </footer>
+</body>
+</html>

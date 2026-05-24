@@ -48,4 +48,11 @@ Projet-As-R/
 ## Premiere reussite attendue
 
 Un petit projet propre, lisible, reproductible et utile.
-# Projet-as-R-ln-ia
+
+## Publication publique
+
+Une synthese publique controlee du projet est preparee pour GitHub Pages dans :
+
+`docs/index.html`
+
+Elle resume le travail realise, les validations techniques et les points a revoir avant une diffusion publique plus large du depot complet.
