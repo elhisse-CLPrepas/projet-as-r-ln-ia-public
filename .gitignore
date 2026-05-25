@@ -8,3 +8,7 @@
 menage-numerique-ln-ia/rapports/*.log
 menage-numerique-ln-ia/rapports/journal-droits-texlive-*.txt
 menage-numerique-ln-ia/rapports/journal-reprise-admin-texlive-*.txt
+
+# Journaux et manifestes locaux des applications AMN
+menage-numerique-ln-ia/applications/**/journaux/*.csv
+menage-numerique-ln-ia/applications/**/manifestes/*.csv
